@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Home — MusicWorld</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg mw-navbar">
+        <div class="container-fluid px-3 px-md-4">
+            <!-- Logo -->
+            <a class="navbar-brand mw-logo d-flex align-items-center" href="./index.html">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" class="me-2"
+                    xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#0b1220"></rect>
+                    <path d="M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7" stroke="#7c5cff" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="9" cy="9" r="3" stroke="#fff" stroke-opacity="0.08" stroke-width="1.2"></circle>
+                </svg>
+                <span>Music<span class="accent">World</span></span>
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler btn btn-outline-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mwNav" aria-controls="mwNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon visually-hidden"><i class="bi bi-list"></i></span>
+                <i class="bi bi-list" style="font-size: 1.2rem; color: #dfeeff"></i>
+            </button>
+
+            <!-- Collapsing content -->
+            <div class="collapse navbar-collapse" id="mwNav">
+                <div class="navbar-items-container">
+                    <!-- Nav Links -->
+                    <div class="navbar-left-items">
+                        <!-- Navigation links -->
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link mw" href="./index.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mw" href="./songs.html">Songs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mw" href="./artist.html">Artist</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link mw" href="./instrument.html">Instruments</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Search, Genre Dropdown and Auth Buttons -->
+                    <div class="navbar-right-items">
+                        <!-- Search and Genre container -->
+                        <div class="search-genre-container">
+                            <!-- Search -->
+                            <form id="mwSearchForm" class="mw-search" role="search"
+                                aria-label="Search songs or artists">
+                                <div class="input-group">
+                                    <span class="input-group-text" id="search-icon" aria-hidden="true">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input id="mwSearchInput" type="search" class="form-control" placeholder="Search..."
+                                        aria-label="Search songs or artists" aria-describedby="search-icon" />
+                                    <button class="btn btn-sm" type="submit" style="
+                      background: var(--accent);
+                      color: white;
+                      border-radius: 8px;
+                      margin-right: 6px;
+                      margin-left: 6px;
+                      padding: 0.45rem 0.7rem;
+                    ">
+                                        <i class="bi bi-arrow-right-circle"></i>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Genre dropdown -->
+                            <div class="dropdown">
+                                <button class="btn genre-btn dropdown-toggle d-flex align-items-center" type="button"
+                                    id="genreDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Genre:
+                                    <span id="selected-genre" class="ms-2"
+                                        style="opacity: 0.95; font-weight: 700">All</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="genreDropdown">
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="All" type="button">
+                                            All
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Pop" type="button">
+                                            Pop
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Rock" type="button">
+                                            Rock
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Hip-Hop" type="button">
+                                            Hip-Hop
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Rap" type="button">
+                                            Rap
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Jazz" type="button">
+                                            Jazz
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="Classical" type="button">
+                                            Classical
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                    <li>
+                                        <button class="dropdown-item genre-opt" data-genre="New Releases" type="button">
+                                            New Releases
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Auth Buttons -->
+                        <div class="auth-buttons">
+                            <a class="login-btn" href="./login.html">Login</a>
+                            <a class="btn register-btn" href="./signup.html">Register</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section d-flex align-items-center text-center text-light">
+        <div class="container">
+            <!-- Hero content -->
+            <h1 class="hero-title mb-3">
+                Welcome to <span class="accent">MusicWorld</span>
+            </h1>
+            <p class="hero-subtitle mb-4">
+                Stream. Discover. Download. Your world of music starts here.
+            </p>
+
+            <!-- Buttons -->
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
+                <a href="./songs.html" target="_blank" class="btn hero-btn-main px-4 py-2">
+                    <i class="bi bi-play-fill me-1"></i> Listen Now
+                </a>
+                <a href="./instrument.html" class="btn hero-btn-secondary px-4 py-2">
+                    <i class="bi bi-music-note-beamed me-1"></i> Explore Instruments
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <main class="container-fluid px-3 px-md-4">
+        <div class="sr-results" id="resultsContainer" aria-live="polite">
+            <h5 style="
+            color: #cfe6ff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+          ">
+                Most Search Songs
+            </h5>
+            <div id="resultsList" class="mt-2">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- POPULAR ARTISTS SECTION -->
+    <section class="popular-artists-section">
+        <div class="container px-3 px-md-4">
+            <div class="section-header">
+                <h2 class="section-title">Popular Artists</h2>
+                <a href="./artist.html" class="view-all-btn">View All <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="artists-container">
+                <div class="artists-track" id="artistsTrack" tabindex="0" aria-label="Popular artists carousel">
+                    <!-- Artist cards will be inserted here by JavaScript -->
+                </div>
+                <div class="artist-controls">
+                    <button class="control-btn" id="btn-prev-artists" aria-label="Scroll left">
+                        <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="#fff" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="btn-next-artists" aria-label="Scroll right">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="#fff" class="size-6" width="18" height="18">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW RELEASES SECTION -->
+    <section class="song-section">
+        <div class="section-head">
+            <h2>New Releases</h2>
+            <div class="controls">
+                <button class="control-btn" id="btn-prev" aria-label="Scroll left">
+                    <!-- Left chevron -->
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="#fff" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-next" aria-label="Scroll right">
+                    <!-- Right chevron -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="#fff" class="size-6" width="18" height="18">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal track -->
+        <div class="song-track" id="songTrack" tabindex="0" aria-label="Most popular songs carousel">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- POP SONGS SECTION -->
+    <section class="song-section">
+        <div class="section-head">
+            <h2>Pop Songs</h2>
+            <div class="controls">
+                <button class="control-btn" id="btn-prev-pop" aria-label="Scroll left">
+                    <!-- Left chevron -->
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="#fff" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-next-pop" aria-label="Scroll right">
+                    <!-- Right chevron -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="#fff" class="size-6" width="18" height="18">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal track -->
+        <div class="song-track" id="popSongTrack" tabindex="0" aria-label="Pop songs carousel">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- RAP SONGS SECTION -->
+    <section class="song-section">
+        <div class="section-head">
+            <h2>Rap Songs</h2>
+            <div class="controls">
+                <button class="control-btn" id="btn-prev-rap" aria-label="Scroll left">
+                    <!-- Left chevron -->
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="#fff" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-next-rap" aria-label="Scroll right">
+                    <!-- Right chevron -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="#fff" class="size-6" width="18" height="18">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal track -->
+        <div class="song-track" id="rapSongTrack" tabindex="0" aria-label="Rap songs carousel">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- CLASSICAL SONGS SECTION -->
+    <section class="song-section">
+        <div class="section-head">
+            <h2>Classical Songs</h2>
+            <div class="controls">
+                <button class="control-btn" id="btn-prev-classical" aria-label="Scroll left">
+                    <!-- Left chevron -->
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="#fff" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-next-classical" aria-label="Scroll right">
+                    <!-- Right chevron -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="#fff" class="size-6" width="18" height="18">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal track -->
+        <div class="song-track" id="classicalSongTrack" tabindex="0" aria-label="Classical songs carousel">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mw-footer mt-auto">
+        <div class="container px-3 px-md-4">
+            <div class="row gy-3">
+                <div class="col-md-4">
+                    <div class="footer-logo mb-2">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="me-2"
+                            xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"
+                            style="vertical-align: middle">
+                            <rect width="24" height="24" rx="5" fill="#0b1220"></rect>
+                            <path d="M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7" stroke="#7c5cff" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        MusicWorld
+                    </div>
+                    <p class="small" style="color: var(--accent)">
+                        Stream and download your favourite songs, explore artists, and
+                        shop musical instruments. Built with attention to quality and
+                        speed.
+                    </p>
+                    <div class="mt-2">
+                        <a class="me-3" href="#" aria-label="Twitter"><i class="bi bi-twitter"
+                                style="font-size: 1.15rem"></i></a>
+                        <a class="me-3" href="#" aria-label="Instagram"><i class="bi bi-instagram"
+                                style="font-size: 1.15rem"></i></a>
+                        <a class="me-3" href="#" aria-label="Facebook"><i class="bi bi-facebook"
+                                style="font-size: 1.15rem"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="text-uppercase" style="font-size: 0.85rem; color: #bcd5ff; font-weight: 700">
+                        Product
+                    </h6>
+                    <ul class="list-unstyled small mt-2">
+                        <li><a href="./songs.html">Songs</a></li>
+                        <li><a href="./artist.html">Artists</a></li>
+                        <li><a href="./instrument.html">Instruments</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h6 class="text-uppercase" style="font-size: 0.85rem; color: #bcd5ff; font-weight: 700">
+                        Company
+                    </h6>
+                    <ul class="list-unstyled small mt-2">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3">
+                    <h6 class="text-uppercase" style="font-size: 0.85rem; color: #bcd5ff; font-weight: 700">
+                        Support
+                    </h6>
+                    <ul class="list-unstyled small mt-2">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 text-center small text-muted" style="color: var(--muted)">
+                    &copy; <span id="yr"></span> MusicWorld — All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Player -->
+    <div class="audio-player" id="audioPlayer" style="display: none;">
+        <div class="player-info">
+            <div class="player-art">
+                <img id="playerArt" src="" alt="Album art">
+            </div>
+            <div class="player-details">
+                <div class="player-title" id="playerTitle">Song Title</div>
+                <div class="player-artist" id="playerArtist">Artist Name</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button class="player-btn" id="prevBtn" aria-label="Previous song">
+                <i class="bi bi-skip-start-fill"></i>
+            </button>
+            <button class="player-btn play-pause" id="playPauseBtn" aria-label="Play or pause">
+                <i class="bi bi-play-fill" id="playPauseIcon"></i>
+            </button>
+            <button class="player-btn" id="nextBtn" aria-label="Next song">
+                <i class="bi bi-skip-end-fill"></i>
+            </button>
+        </div>
+
+        <div class="player-progress">
+            <span class="time" id="currentTime">0:00</span>
+            <div class="progress-bar" id="progressBar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <span class="time" id="duration">0:00</span>
+        </div>
+
+        <div class="player-volume">
+            <button class="player-btn" id="volumeBtn" aria-label="Mute or unmute">
+                <i class="bi bi-volume-up-fill"></i>
+            </button>
+            <div class="volume-slider" id="volumeSlider">
+                <div class="volume-progress" id="volumeProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioElement" preload="metadata"></audio>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Popular Artists Data
+        const popularArtists = [
+            {
+                name: "Ed Sheeran",
+                image: "./assets/male4.jpg",
+                followers: "45.2M",
+                verified: true
+            },
+            {
+                name: "Shakira",
+                image: "./assets/artist2.jpg",
+                followers: "78.9M",
+                verified: true
+            },
+            {
+                name: "The Weeknd",
+                image: "./assets/male3.jpg",
+                followers: "32.5M",
+                verified: true
+            },
+            {
+                name: "Drake",
+                image: "./assets/male.jpg",
+                followers: "56.7M",
+                verified: true
+            },
+            {
+                name: "Dua Lipa",
+                image: "./assets/artist3.jpg",
+                followers: "41.3M",
+                verified: true
+            },
+            {
+                name: "Justin Bieber",
+                image: "./assets/male5.jpg",
+                followers: "58.1M",
+                verified: true
+            },
+            {
+                name: "Billie Eilish",
+                image: "./assets/artist1.jpg",
+                followers: "38.6M",
+                verified: true
+            },
+            {
+                name: "Rihanna",
+                image: "./assets/artist.jpg",
+                followers: "29.4M",
+                verified: true
+            }
+        ];
+
+        // Function to render popular artists
+        function renderPopularArtists() {
+            const artistsTrack = document.getElementById('artistsTrack');
+            artistsTrack.innerHTML = '';
+
+            popularArtists.forEach(artist => {
+                const artistCard = document.createElement('div');
+                artistCard.className = 'artist-card';
+
+                artistCard.innerHTML = `
+                    <div class="artist-image-container">
+                        <img src="${artist.image}" alt="${artist.name}" class="artist-image">
+                        ${artist.verified ? '<div class="artist-verified"><i class="bi bi-check-lg"></i></div>' : ''}
+                    </div>
+                    <h3 class="artist-name">${artist.name}</h3>
+                    <div class="artist-followers">${artist.followers} followers</div>
+                    <button class="follow-btn" data-artist="${artist.name}">Follow</button>
+                `;
+
+                artistsTrack.appendChild(artistCard);
+            });
+        }
+
+        function setupArtistTrackScrolling() {
+            const $track = $('#artistsTrack');
+            const $prev = $('#btn-prev-artists');
+            const $next = $('#btn-next-artists');
+
+            function scrollByCards(direction) {
+                const card = $track.find(".artist-card").first()[0];
+                if (!card) return;
+                const cardStyle = getComputedStyle(card);
+                const gap =
+                    parseFloat(
+                        getComputedStyle($track[0]).columnGap || cardStyle.marginRight
+                    ) || 24;
+                const cardWidth = card.offsetWidth + gap;
+
+                const visible = Math.max(1, Math.round($track.width() / cardWidth));
+                const amount = cardWidth * visible;
+
+                $track[0].scrollBy({
+                    left: amount * direction,
+                    behavior: 'smooth'
+                });
+            }
+
+            $prev.on("click", () => scrollByCards(-1));
+            $next.on("click", () => scrollByCards(1));
+
+            $track.on("keydown", function (e) {
+                if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    scrollByCards(-1);
+                }
+                if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    scrollByCards(1);
+                }
+            });
+
+            let isDown = false,
+                startX,
+                scrollLeft;
+            $track.on("mousedown touchstart", function (e) {
+                isDown = true;
+                $track.addClass("dragging");
+                startX =
+                    e.type === "touchstart"
+                        ? e.originalEvent.touches[0].pageX
+                        : e.pageX;
+                scrollLeft = $track.scrollLeft();
+            });
+
+            $(document).on("mousemove touchmove", function (e) {
+                if (!isDown) return;
+                const x =
+                    e.type === "touchmove" ? e.originalEvent.touches[0].pageX : e.pageX;
+                const walk = startX - x;
+                $track.scrollLeft(scrollLeft + walk);
+            });
+
+            $(document).on("mouseup touchend touchcancel", function () {
+                isDown = false;
+                $track.removeClass("dragging");
+            });
+
+            setTimeout(() => {
+                $track.scrollLeft(0);
+            }, 80);
+        }
+
+        // Function to handle follow/unfollow
+        function handleFollowToggle() {
+            $(document).on('click', '.follow-btn', function () {
+                const $btn = $(this);
+                const artistName = $btn.data('artist');
+
+                if ($btn.hasClass('following')) {
+                    $btn.removeClass('following').text('Follow');
+                    showNotification(`You unfollowed ${artistName}`);
+                } else {
+                    $btn.addClass('following').text('Following');
+                    showNotification(`You are now following ${artistName}`);
+                }
+            });
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = $(`
+                <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+                    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="toast-header">
+                            <strong class="me-auto">Notification</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                        <div class="toast-body" style="color:var(--accent)">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            $('body').append(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        const demoSongs = [
+            {
+                title: "Starlit Nights",
+                artist: "Ava Rivers",
+                year: 2024,
+                genre: "Rap",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            {
+                title: "Midnight Drive",
+                artist: "The Coastal",
+                year: 2019,
+                genre: "Rock",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            },
+            {
+                title: "City of Dreams",
+                artist: "Luca Mason",
+                year: 2021,
+                genre: "Pop",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+            },
+            {
+                title: "Blue Dawn",
+                artist: "Jasmine Cole",
+                year: 2017,
+                genre: "Jazz",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+            },
+            {
+                title: "Beat of the Streets",
+                artist: "K-Flow",
+                year: 2023,
+                genre: "Hip-Hop",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+            },
+            {
+                title: "Symphony No.9",
+                artist: "Orchestrum",
+                year: 2012,
+                genre: "Classical",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+            },
+            {
+                title: "Electric Pulse",
+                artist: "Neon Labs",
+                year: 2025,
+                genre: "Rap",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+            },
+            {
+                title: "Summer Glow",
+                artist: "Ava Rivers",
+                year: 2020,
+                genre: "Pop",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+            },
+        ];
+
+        function renderResults(list) {
+            const $container = $("#resultsList");
+            $container.empty();
+            if (!list || list.length === 0) {
+                $container.append(
+                    '<div class="sr-card"><em style="color:var(--muted)">No matches found.</em></div>'
+                );
+                return;
+            }
+
+            list.forEach((item) => {
+                const html = `
+          <div class="sr-card d-flex justify-content-between align-items-start">
+            <div>
+              <div style="font-weight:700; font-family:'Montserrat',sans-serif;">${escapeHtml(
+                    item.title
+                )}</div>
+              <div style="font-size:.9rem; color:var(--muted)">${escapeHtml(
+                    item.artist
+                )} • ${item.year} • ${escapeHtml(item.genre)}</div>
+            </div>
+            <div class="text-end">
+              <button class="btn btn-sm play-btn" style="background:var(--accent); color:white; border-radius:8px; font-weight:600;" data-src="${item.src}" data-title="${item.title}" data-artist="${item.artist}" data-img="https://picsum.photos/seed/${item.title}/400/400">Play</button>
+            </div>
+          </div>
+        `;
+                $container.append(html);
+            });
+        }
+
+        // Simple escape
+        function escapeHtml(text) {
+            return String(text).replace(/[&<>"'`=\/]/g, function (s) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;",
+                    "/": "&#x2F;",
+                    "`": "&#x60;",
+                    "=": "&#x3D;",
+                }[s];
+            });
+        }
+
+        function performSearch(query, genre) {
+            query = (query || "").trim().toLowerCase();
+            genre = genre || "All";
+
+            let results = demoSongs.filter((s) => {
+                if (
+                    genre &&
+                    genre !== "All" &&
+                    s.genre.toLowerCase() !== genre.toLowerCase()
+                )
+                    return false;
+
+                if (query === "") return true;
+
+                const yearStr = String(s.year);
+                return (
+                    s.title.toLowerCase().includes(query) ||
+                    s.artist.toLowerCase().includes(query) ||
+                    yearStr.includes(query)
+                );
+            });
+
+            results.sort((a, b) => b.year - a.year);
+            return results;
+        }
+
+        $(function () {
+            // Render popular artists
+            renderPopularArtists();
+            setupArtistTrackScrolling();
+            handleFollowToggle();
+
+            renderResults(demoSongs.slice().sort((a, b) => b.year - a.year));
+
+            // Year in footer
+            $("#yr").text(new Date().getFullYear());
+
+            // Genre selection handlers
+            $(".genre-opt").on("click", function () {
+                const g = $(this).data("genre") || "All";
+                $("#selected-genre").text(g);
+                const q = $("#mwSearchInput").val();
+                const res = performSearch(q, g);
+                renderResults(res);
+            });
+
+            // Search submit
+            $("#mwSearchForm").on("submit", function (e) {
+                e.preventDefault();
+                const q = $("#mwSearchInput").val();
+                const g = $("#selected-genre").text() || "All";
+                const res = performSearch(q, g);
+                renderResults(res);
+
+                $("#resultsContainer").attr("tabindex", "-1").focus();
+            });
+
+            let debounceTimer = null;
+            $("#mwSearchInput").on("input", function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    const q = $(this).val();
+                    const g = $("#selected-genre").text() || "All";
+                    renderResults(performSearch(q, g));
+                }, 260);
+            });
+
+            $(document).on("keydown", function (e) {
+                if (e.key === "/") {
+                    const active = document.activeElement;
+                    if (
+                        active &&
+                        (active.tagName === "INPUT" ||
+                            active.tagName === "TEXTAREA" ||
+                            active.isContentEditable)
+                    )
+                        return;
+                    e.preventDefault();
+                    $("#mwSearchInput").focus();
+                }
+            });
+        });
+
+        // New Releases Songs Data
+        const songs = [
+            {
+                title: "Midnight Drive",
+                artist: "Luna Rivera",
+                img: "https://picsum.photos/seed/s1/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            {
+                title: "Echoes of You",
+                artist: "The River Oaks",
+                img: "https://picsum.photos/seed/s2/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            },
+            {
+                title: "Sunrise Vibes",
+                artist: "Kairo & The Beats",
+                img: "https://picsum.photos/seed/s3/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+            },
+            {
+                title: "Waves (feat. M)",
+                artist: "Aster",
+                img: "https://picsum.photos/seed/s4/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+            },
+            {
+                title: "Neon Nights",
+                artist: "City Route",
+                img: "https://picsum.photos/seed/s5/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+            },
+            {
+                title: "Golden Hour",
+                artist: "Mira Sol",
+                img: "https://picsum.photos/seed/s6/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+            },
+            {
+                title: "Paper Planes",
+                artist: "Owen Grey",
+                img: "https://picsum.photos/seed/s7/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"
+            },
+            {
+                title: "Silk Roads",
+                artist: "Nomad Ensemble",
+                img: "https://picsum.photos/seed/s8/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+            },
+        ];
+
+        // Pop Songs Data
+        const popSongs = [
+            {
+                title: "Dancing Shadows",
+                artist: "Stellar",
+                img: "https://picsum.photos/seed/pop1/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3"
+            },
+            {
+                title: "Summer Dreams",
+                artist: "Aurora",
+                img: "https://picsum.photos/seed/pop2/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"
+            },
+            {
+                title: "Electric Heart",
+                artist: "Neon Pulse",
+                img: "https://picsum.photos/seed/pop3/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3"
+            },
+            {
+                title: "City Lights",
+                artist: "Midnight Crew",
+                img: "https://picsum.photos/seed/pop4/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3"
+            },
+            {
+                title: "Golden Days",
+                artist: "Sunset Boulevard",
+                img: "https://picsum.photos/seed/pop5/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3"
+            },
+            {
+                title: "Starstruck",
+                artist: "Cosmic",
+                img: "https://picsum.photos/seed/pop6/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3"
+            },
+            {
+                title: "Cherry Blossom",
+                artist: "Sakura",
+                img: "https://picsum.photos/seed/pop7/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3"
+            },
+            {
+                title: "Ocean Breeze",
+                artist: "Coastal",
+                img: "https://picsum.photos/seed/pop8/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"
+            },
+        ];
+
+        // Rap Songs Data
+        const rapSongs = [
+            {
+                title: "Street Chronicles",
+                artist: "MC Flow",
+                img: "https://picsum.photos/seed/rap1/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3"
+            },
+            {
+                title: "Concrete Jungle",
+                artist: "Rhyme Master",
+                img: "https://picsum.photos/seed/rap2/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-18.mp3"
+            },
+            {
+                title: "Mic Check",
+                artist: "Verb Smith",
+                img: "https://picsum.photos/seed/rap3/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-19.mp3"
+            },
+            {
+                title: "Urban Legends",
+                artist: "City Slick",
+                img: "https://picsum.photos/seed/rap4/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-20.mp3"
+            },
+            {
+                title: "Rhythm & Poetry",
+                artist: "Lyric King",
+                img: "https://picsum.photos/seed/rap5/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-21.mp3"
+            },
+            {
+                title: "Underground",
+                artist: "Deep Voice",
+                img: "https://picsum.photos/seed/rap6/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-22.mp3"
+            },
+            {
+                title: "Word Play",
+                artist: "Quick Tongue",
+                img: "https://picsum.photos/seed/rap7/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-23.mp3"
+            },
+            {
+                title: "Rhyme Scheme",
+                artist: "Beat Boxer",
+                img: "https://picsum.photos/seed/rap8/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-24.mp3"
+            },
+        ];
+
+        // Classical Songs Data
+        const classicalSongs = [
+            {
+                title: "Moonlight Sonata",
+                artist: "Ludwig van Beethoven",
+                img: "https://picsum.photos/seed/classical1/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-25.mp3"
+            },
+            {
+                title: "Four Seasons: Spring",
+                artist: "Antonio Vivaldi",
+                img: "https://picsum.photos/seed/classical2/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-26.mp3"
+            },
+            {
+                title: "Clair de Lune",
+                artist: "Claude Debussy",
+                img: "https://picsum.photos/seed/classical3/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-27.mp3"
+            },
+            {
+                title: "Symphony No. 5",
+                artist: "Pyotr Ilyich Tchaikovsky",
+                img: "https://picsum.photos/seed/classical4/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-28.mp3"
+            },
+            {
+                title: "Canon in D",
+                artist: "Johann Pachelbel",
+                img: "https://picsum.photos/seed/classical5/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-29.mp3"
+            },
+            {
+                title: "Air on the G String",
+                artist: "Johann Sebastian Bach",
+                img: "https://picsum.photos/seed/classical6/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-30.mp3"
+            },
+            {
+                title: "Eine kleine Nachtmusik",
+                artist: "Wolfgang Amadeus Mozart",
+                img: "https://picsum.photos/seed/classical7/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-31.mp3"
+            },
+            {
+                title: "The Blue Danube",
+                artist: "Johann Strauss II",
+                img: "https://picsum.photos/seed/classical8/400/400",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-32.mp3"
+            },
+        ];
+
+        // Audio Player Variables
+        let currentSong = null;
+        let isPlaying = false;
+        let currentPlaylist = [];
+        let currentPlaylistIndex = 0;
+
+        const audioElement = document.getElementById('audioElement');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerArtist = document.getElementById('playerArtist');
+        const playerArt = document.getElementById('playerArt');
+        const progressBar = document.getElementById('progressBar');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeProgress = document.getElementById('volumeProgress');
+        const volumeBtn = document.getElementById('volumeBtn');
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+        }
+
+        function updateProgress() {
+            const percent = (audioElement.currentTime / audioElement.duration) * 100;
+            progress.style.width = percent + '%';
+            currentTimeEl.textContent = formatTime(audioElement.currentTime);
+        }
+
+        function setVolume(percent) {
+            audioElement.volume = percent / 100;
+            volumeProgress.style.width = percent + '%';
+
+            if (percent === 0) {
+                volumeBtn.innerHTML = '<i class="bi bi-volume-mute-fill"></i>';
+            } else if (percent < 50) {
+                volumeBtn.innerHTML = '<i class="bi bi-volume-down-fill"></i>';
+            } else {
+                volumeBtn.innerHTML = '<i class="bi bi-volume-up-fill"></i>';
+            }
+        }
+
+        function playSong(song, playlist = [], index = 0) {
+            currentSong = song;
+            currentPlaylist = playlist;
+            currentPlaylistIndex = index;
+
+            playerTitle.textContent = song.title;
+            playerArtist.textContent = song.artist;
+            playerArt.src = song.img;
+
+            audioElement.src = song.src;
+            audioElement.load();
+            audioElement.play();
+
+            isPlaying = true;
+            playPauseIcon.className = 'bi bi-pause-fill';
+            audioPlayer.style.display = 'flex';
+
+            $('.play-btn').removeClass('playing');
+            $('.play-btn').find('span').text('Play');
+            $(`.play-btn[data-title="${song.title}"]`).addClass('playing');
+            $(`.play-btn[data-title="${song.title}"]`).find('span').text('Pause');
+        }
+
+        function togglePlayPause() {
+            if (!currentSong) return;
+
+            if (isPlaying) {
+                audioElement.pause();
+                playPauseIcon.className = 'bi bi-play-fill';
+                $('.play-btn').removeClass('playing');
+                $('.play-btn').find('span').text('Play');
+            } else {
+                audioElement.play();
+                playPauseIcon.className = 'bi bi-pause-fill';
+                $(`.play-btn[data-title="${currentSong.title}"]`).addClass('playing');
+                $(`.play-btn[data-title="${currentSong.title}"]`).find('span').text('Pause');
+            }
+
+            isPlaying = !isPlaying;
+        }
+
+        function playNext() {
+            if (currentPlaylist.length === 0) return;
+
+            currentPlaylistIndex = (currentPlaylistIndex + 1) % currentPlaylist.length;
+            playSong(currentPlaylist[currentPlaylistIndex], currentPlaylist, currentPlaylistIndex);
+        }
+
+        function playPrev() {
+            if (currentPlaylist.length === 0) return;
+
+            currentPlaylistIndex = (currentPlaylistIndex - 1 + currentPlaylist.length) % currentPlaylist.length;
+            playSong(currentPlaylist[currentPlaylistIndex], currentPlaylist, currentPlaylistIndex);
+        }
+
+        audioElement.addEventListener('timeupdate', updateProgress);
+
+        audioElement.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audioElement.duration);
+        });
+
+        audioElement.addEventListener('ended', playNext);
+
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        document.getElementById('nextBtn').addEventListener('click', playNext);
+        document.getElementById('prevBtn').addEventListener('click', playPrev);
+
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audioElement.currentTime = percent * audioElement.duration;
+        });
+
+        volumeSlider.addEventListener('click', (e) => {
+            const rect = volumeSlider.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width * 100;
+            setVolume(percent);
+        });
+
+        volumeBtn.addEventListener('click', () => {
+            if (audioElement.volume > 0) {
+                audioElement.dataset.prevVolume = audioElement.volume;
+                setVolume(0);
+            } else {
+                const prevVolume = parseFloat(audioElement.dataset.prevVolume) || 70;
+                setVolume(prevVolume);
+            }
+        });
+
+        setVolume(70);
+
+        function renderSongs(trackId, songsArray) {
+            const track = $(trackId);
+            track.empty();
+            songsArray.forEach((s, idx) => {
+                const card = $(
+                    `<article class="song-card" data-index="${idx}" role="group" aria-label="Song ${s.title
+                    } by ${s.artist}">
+            <div class="art">
+              <img src="${s.img}" alt="Album art for ${s.title}">
+            </div>
+            <div class="meta">
+              <h3 class="song-title">${s.title}</h3>
+              <div class="song-artist">${s.artist}</div>
+              <div class="meta-row">
+                <button class="play-btn" aria-label="Play ${s.title
+                    }" data-src="${s.src}" data-title="${s.title}" data-artist="${s.artist}" data-img="${s.img}">
+                  <svg 
+              width="18"
+              height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff" class="size-6">
+  <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+</svg>
+                  <span style="color: #fff">Play</span>
+                </button>
+              </div>
+            </div>
+          </article>`
+                );
+                track.append(card);
+            });
+        }
+
+        function setupTrackScrolling(trackId, prevBtnId, nextBtnId) {
+            const $track = $(trackId);
+            const $prev = $(prevBtnId);
+            const $next = $(nextBtnId);
+
+            function scrollByCards(direction) {
+                const card = $track.find(".song-card").first()[0];
+                if (!card) return;
+                const cardStyle = getComputedStyle(card);
+                const gap =
+                    parseFloat(
+                        getComputedStyle($track[0]).columnGap || cardStyle.marginRight
+                    ) || 16;
+                const cardWidth = card.offsetWidth + gap;
+
+                const visible = Math.max(1, Math.round($track.width() / cardWidth));
+                const amount = cardWidth * visible;
+
+                $track[0].scrollBy({
+                    left: amount * direction,
+                    behavior: 'smooth'
+                });
+            }
+
+            $prev.on("click", () => scrollByCards(-1));
+            $next.on("click", () => scrollByCards(1));
+
+            $track.on("keydown", function (e) {
+                if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    scrollByCards(-1);
+                }
+                if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    scrollByCards(1);
+                }
+            });
+
+            $track.on("click", ".play-btn", function (e) {
+                const song = {
+                    title: $(this).data('title'),
+                    artist: $(this).data('artist'),
+                    img: $(this).data('img'),
+                    src: $(this).data('src')
+                };
+
+                if (currentSong && currentSong.title === song.title) {
+                    togglePlayPause();
+                } else {
+                    let playlist = [];
+                    let index = 0;
+
+                    if ($track.attr('id') === 'songTrack') {
+                        playlist = songs;
+                    } else if ($track.attr('id') === 'popSongTrack') {
+                        playlist = popSongs;
+                    } else if ($track.attr('id') === 'rapSongTrack') {
+                        playlist = rapSongs;
+                    } else if ($track.attr('id') === 'classicalSongTrack') {
+                        playlist = classicalSongs;
+                    }
+
+                    index = playlist.findIndex(s => s.title === song.title);
+
+                    playSong(song, playlist, index);
+                }
+            });
+
+            let isDown = false,
+                startX,
+                scrollLeft;
+            $track.on("mousedown touchstart", function (e) {
+                isDown = true;
+                $track.addClass("dragging");
+                startX =
+                    e.type === "touchstart"
+                        ? e.originalEvent.touches[0].pageX
+                        : e.pageX;
+                scrollLeft = $track.scrollLeft();
+            });
+
+            $(document).on("mousemove touchmove", function (e) {
+                if (!isDown) return;
+                const x =
+                    e.type === "touchmove" ? e.originalEvent.touches[0].pageX : e.pageX;
+                const walk = startX - x;
+                $track.scrollLeft(scrollLeft + walk);
+            });
+
+            $(document).on("mouseup touchend touchcancel", function () {
+                isDown = false;
+                $track.removeClass("dragging");
+            });
+
+            setTimeout(() => {
+                $track.scrollLeft(0);
+            }, 80);
+        }
+
+        $(function () {
+            // Render Songs
+            renderSongs("#songTrack", songs);
+            setupTrackScrolling("#songTrack", "#btn-prev", "#btn-next");
+
+            renderSongs("#popSongTrack", popSongs);
+            setupTrackScrolling("#popSongTrack", "#btn-prev-pop", "#btn-next-pop");
+
+            renderSongs("#rapSongTrack", rapSongs);
+            setupTrackScrolling("#rapSongTrack", "#btn-prev-rap", "#btn-next-rap");
+
+            renderSongs("#classicalSongTrack", classicalSongs);
+            setupTrackScrolling("#classicalSongTrack", "#btn-prev-classical", "#btn-next-classical");
+
+            $(document).on('click', '.sr-card .play-btn', function () {
+                const song = {
+                    title: $(this).data('title'),
+                    artist: $(this).data('artist'),
+                    img: $(this).data('img'),
+                    src: $(this).data('src')
+                };
+
+                if (currentSong && currentSong.title === song.title) {
+                    togglePlayPause();
+                } else {
+                    playSong(song, demoSongs, demoSongs.findIndex(s => s.title === song.title));
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — MusicWorld</title>
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root {
+      --muted: #9aa4b2;
+      --accent: #7c5cff;
+      --dark-900: #05060a;
+      --dark-800: #0b1220;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #c6b8ff 0%, #1f1540 100%);
+      color: #e6eef7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 1rem 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-signup {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(28, 36, 70, 0.08);
+      overflow: hidden;
+    }
+
+    .signup-left {
+      background: linear-gradient(135deg, var(--accent), #7c5cff);
+      color: #fff;
+      padding: 2.5rem;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .signup-left h2 {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .accent {
+      color: #fff;
+    }
+
+    .accent-pill {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      width: fit-content;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+    }
+
+    .form-section {
+      padding: 2rem;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.15rem rgba(91, 108, 255, 0.15);
+      border-color: var(--accent);
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #eee;
+    }
+
+    .row.g-3 > * {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    @media (max-width: 767px) {
+      .signup-left {
+        display: none;
+      }
+
+      .card-signup {
+        border-radius: 10px;
+      }
+      
+      body {
+        padding: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="card card-signup shadow-sm">
+      <div class="row g-0">
+        <div class="col-md-5 signup-left">
+          <span class="accent-pill mb-3">Welcome back</span>
+          <h2 class="accent">Login</h2>
+          <p class="mb-3 note">
+            Welcome back to our platform. Enter your credentials to access your account.
+          </p>
+          <ul class="list-unstyled small">
+            <li>• Secure authentication</li>
+            <li>• Fast and easy access</li>
+            <li>• Forgot password support</li>
+          </ul>
+        </div>
+        <div class="col-md-7 bg-white form-section">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Login to your account</h4>
+            <small class="text-muted">New user? <a href="./signup.html">Sign up</a></small>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="email" class="form-label">Email or Username</label>
+                <input type="text" class="form-control" id="email" name="email" required
+                  aria-describedby="emailHelp" />
+                <div class="invalid-feedback">
+                  Please enter your email or username.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" name="password" required
+                    aria-describedby="pwdHelp" />
+                  <button class="btn btn-outline-secondary" type="button" id="togglePwd"
+                    aria-label="Toggle password visibility">
+                    Show
+                  </button>
+                  <div class="invalid-feedback">
+                    Please enter your password.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="rememberMe" />
+                    <label class="form-check-label" for="rememberMe">
+                      Remember me
+                    </label>
+                  </div>
+                  <a href="#" class="text-decoration-none small">Forgot password?</a>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <button id="submitBtn" class="btn btn-primary w-100" type="submit" disabled>
+                  Login
+                </button>
+              </div>
+
+              <div class="col-12 text-center mt-1">
+                <small class="text-muted">By logging in you accept our terms. Your data is secure with us.</small>
+              </div>
+            </div>
+          </form>
+
+          <div id="formMessage" class="mt-2" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+      const $form = $("#loginForm");
+      const $submit = $("#submitBtn");
+      const $pwd = $("#password");
+
+      function checkFormValidity() {
+        let valid = true;
+        
+        // Email/Username
+        if ($("#email").val().trim().length === 0) {
+          valid = false;
+          $("#email").addClass("is-invalid");
+        } else {
+          $("#email").removeClass("is-invalid");
+        }
+        
+        // Password
+        if ($pwd.val().length === 0) {
+          valid = false;
+          $pwd.addClass("is-invalid");
+        } else {
+          $pwd.removeClass("is-invalid");
+        }
+
+        $submit.prop("disabled", !valid);
+        return valid;
+      }
+
+      $form.on("input change", "input, textarea, select", function () {
+        checkFormValidity();
+      });
+
+      // Toggle password visibility
+      $("#togglePwd").on("click", function () {
+        const type = $pwd.attr("type") === "password" ? "text" : "password";
+        $pwd.attr("type", type);
+        $(this).text(type === "password" ? "Show" : "Hide");
+      });
+
+      $form.on("submit", function (e) {
+        e.preventDefault();
+        if (!checkFormValidity()) {
+          $("#formMessage").html(
+            '<div class="alert alert-danger">Please fix the highlighted fields.</div>'
+          );
+          return;
+        }
+
+        const data = {
+          email: $("#email").val().trim(),
+          remember: $("#rememberMe").is(":checked")
+        };
+
+        $submit.prop("disabled", true).text("Logging in...");
+        setTimeout(function () {
+          $submit.prop("disabled", false).text("Login");
+          $form[0].reset();
+          $submit.prop("disabled", true);
+          $("#formMessage").html(
+            '<div class="alert alert-success">Login successful! Welcome back, <strong>' +
+            data.email +
+            "</strong>.</div>"
+          );
+          $("#formMessage").focus();
+        }, 800);
+      });
+
+      $form.on("keydown", "input", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (checkFormValidity()) $form.trigger("submit");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

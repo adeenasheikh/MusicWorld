@@ -1,0 +1,448 @@
+:root {
+    --dark-900: #05060a;
+    --dark-800: #0b1220;
+    --muted: #9aa4b2;
+    --accent: #7c5cff;
+    --accent-light: #7d5bfaa0;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #e6eef7;
+    --text-secondary: #a0aec0;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial;
+    background: #071428;
+    color: #e6eef7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+.mw-navbar {
+    background: linear-gradient(90deg,
+            rgba(11, 18, 32, 0.98),
+            rgba(6, 8, 12, 0.98));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 6px 24px rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+}
+
+.mw-logo {
+    font-family: "Montserrat", "Poppins", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+.mw-logo .accent {
+    color: var(--accent);
+}
+
+.nav-link.mw {
+    color: #d7e6fb;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    transition: color 0.18s, transform 0.12s;
+    font-family: "Poppins", sans-serif;
+}
+
+.nav-link.mw:hover,
+.nav-link.mw:focus {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Search bar */
+.mw-search {
+    max-width: 740px;
+    width: 100%;
+}
+
+.mw-search .input-group {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.mw-search .form-control {
+    background: transparent;
+    border: none;
+    color: #e6eef7;
+    box-shadow: none;
+    font-size: 0.95rem;
+    padding-left: 8px;
+    min-width: 140px;
+}
+
+.mw-search .form-control::placeholder {
+    color: #788897;
+    font-weight: 500;
+}
+
+.mw-search .input-group-text {
+    background: transparent;
+    border: none;
+    color: #9fb0cc;
+    font-size: 1rem;
+    padding: 0.45rem 0.6rem;
+}
+
+/* Genre dropdown button */
+.genre-btn {
+    min-width: 150px;
+    border-radius: 10px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.02);
+    color: #eaf3ff;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.genre-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5, 10, 22, 0.5);
+}
+
+/* Collapsed mobile menu */
+.navbar-collapse .form-inline {
+    padding: 0.75rem 1rem;
+}
+
+/* HERO (short) */
+.artists-hero {
+    height: 40vh;
+    min-height: 280px;
+    background: linear-gradient(180deg, #0b0f18 0%, #111827 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.artists-hero::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%,
+            rgba(124, 92, 255, 0.08) 0%,
+            transparent 70%);
+    animation: swirl 16s linear infinite;
+}
+
+@keyframes swirl {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.artists-hero h1 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.artists-hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Enhanced Artist Cards */
+.artist-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    height: 100%;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.artist-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.artist-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(124, 92, 255, 0.25);
+    text-decoration: none;
+    color: inherit;
+    border-color: rgba(124, 92, 255, 0.4);
+}
+
+.artist-card:hover::before {
+    opacity: 1;
+}
+
+.artist-card-inner {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.artist-img-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+    transition: transform 0.5s ease;
+}
+
+.artist-card:hover .artist-img-container {
+    transform: scale(1.05);
+}
+
+.artist-img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(124, 92, 255, 0.6);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.artist-img::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #7c5cff, #a78bfa, #7c5cff);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.artist-card:hover .artist-img::after {
+    opacity: 0.7;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Play Button - Featured Artists */
+.artist-play-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: 3;
+}
+
+.artist-card:hover .artist-play-btn {
+    opacity: 1;
+}
+
+.artist-play-btn:hover {
+    background: var(--accent-light);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.artist-play-btn.playing {
+    background: #ff4757;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 71, 87, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+    }
+}
+
+.artist-play-btn.playing i::before {
+    content: "\f28d";
+}
+
+.artist-name {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.artist-card:hover .artist-name {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(124, 92, 255, 0.5);
+}
+
+.artist-genre {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 0.4rem 1rem;
+    background: rgba(124, 92, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+}
+
+.artist-card:hover .artist-genre {
+    background: rgba(124, 92, 255, 0.3);
+    color: #fff;
+}
+
+.artist-stats {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.artist-stat {
+    text-align: center;
+}
+
+.artist-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.artist-stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Footer */
+.mw-footer {
+    background: linear-gradient(180deg,
+            rgba(4, 6, 10, 0.98),
+            rgba(8, 12, 18, 0.98));
+    color: #cfe2ff;
+    padding: 2.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: 3rem;
+}
+
+.mw-footer .footer-logo {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+.mw-footer a {
+    color: #a8c0ff;
+}
+
+.mw-footer a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 767px) {
+    .mw-search {
+        margin-top: 8px;
+    }
+
+    .genre-btn {
+        width: 100%;
+    }
+
+    .mw-logo {
+        font-size: 1.15rem;
+    }
+
+    .artist-img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .artist-play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .mw-search {
+        max-width: 520px;
+    }
+}

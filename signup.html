@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up — MusicWorld</title>
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><rect width='24' height='24' rx='5' fill='%230b1220'/><path d='M6 16c0 2.2 2.7 4 6 4s6-1.8 6-4v-7' stroke='%237c5cff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='3' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/></svg>">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root {
+      --muted: #9aa4b2;
+      --accent: #7c5cff;
+      --dark-900: #05060a;
+      --dark-800: #0b1220;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #c6b8ff 0%, #1f1540 100%);
+      color: #e6eef7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 2rem 0;
+    }
+
+    .card-signup {
+      max-width: 900px;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(28, 36, 70, 0.08);
+      overflow: hidden;
+    }
+
+    .signup-left {
+      background: linear-gradient(135deg, var(--accent), #7c5cff);
+      color: #fff;
+      padding: 2.5rem;
+      min-height: 100%;
+    }
+
+    .signup-left h2 {
+      font-weight: 700;
+    }
+
+    .accent {
+      color: #fff;
+    }
+
+    .accent-pill {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.85rem;
+    }
+
+    .form-section {
+      padding: 2rem;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.15rem rgba(91, 108, 255, 0.15);
+      border-color: var(--accent);
+    }
+
+    .password-strength {
+      height: 6px;
+      border-radius: 6px;
+      background: #e9ecef;
+      overflow: hidden;
+    }
+
+    .password-strength>i {
+      display: block;
+      height: 100%;
+      width: 0;
+    }
+
+    #pwdHelp {
+      color: var(--accent);
+    }
+
+    .strength-weak {
+      background: #ff7b7b;
+    }
+
+    .strength-medium {
+      background: #ffd166;
+    }
+
+    .strength-strong {
+      background: #6be19b;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #eee;
+    }
+
+    @media (max-width: 767px) {
+      .signup-left {
+        display: none;
+      }
+
+      .card-signup {
+        border-radius: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="card card-signup shadow-sm">
+      <div class="row g-0">
+        <div class="col-md-5 signup-left d-flex flex-column justify-content-center align-items-start">
+          <span class="accent-pill mb-4">Create account</span>
+          <h2 class="accent mb-3">Welcome</h2>
+          <p class="mb-4 note">
+            Join thousands of creators — secure, fast, and friendly signup.
+            Use a strong password and verify your email.
+          </p>
+          <ul class="list-unstyled small">
+            <li>• Minimal design & responsive</li>
+            <li>• Real-time validation</li>
+            <li>• Accessible labels & keyboard-friendly</li>
+          </ul>
+        </div>
+        <div class="col-md-7 bg-white form-section">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Create your account</h4>
+            <small class="text-muted">Already a member? <a href="./login.html">Sign in</a></small>
+          </div>
+
+          <form id="signupForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="fullName" name="fullName" required
+                  aria-describedby="fullNameHelp" />
+                <div class="invalid-feedback">
+                  Please enter your full name.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                  <span class="input-group-text">@</span>
+                  <input type="text" class="form-control" id="username" name="username" required />
+                  <div class="invalid-feedback">
+                    Choose a username (3+ characters).
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required />
+                <div class="invalid-feedback">
+                  Please provide a valid email.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone (optional)</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+92 300 1234567" />
+              </div>
+
+              <div class="col-12">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" name="password" required
+                    aria-describedby="pwdHelp" />
+                  <button class="btn btn-outline-secondary" type="button" id="togglePwd"
+                    aria-label="Toggle password visibility">
+                    Show
+                  </button>
+                  <div class="invalid-feedback">
+                    Password must be at least 8 characters.
+                  </div>
+                </div>
+                <div class="mt-2 d-flex justify-content-between align-items-center">
+                  <div class="password-strength w-50 me-3" aria-hidden="true">
+                    <i id="pwdBar"></i>
+                  </div>
+                  <small id="pwdHelp" class="note mb-0">At least 8 characters, mix of letters & numbers.</small>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="confirmPassword" class="form-label">Confirm password</label>
+                <input type="password" class="form-control" id="confirmPassword" required />
+                <div class="invalid-feedback">Passwords do not match.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="dob" class="form-label">Date of birth</label>
+                <input type="date" class="form-control" id="dob" name="dob" />
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="" id="terms" required />
+                  <label class="form-check-label" for="terms">
+                    I agree to the <a href="#">terms and conditions</a>
+                  </label>
+                  <div class="invalid-feedback">
+                    You must agree before submitting.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <button id="submitBtn" class="btn btn-primary w-100" type="submit" disabled>
+                  Sign up
+                </button>
+              </div>
+
+              <div class="col-12 text-center mt-2">
+                <small class="text-muted">By signing up you accept our terms. We'll never share your
+                  details.</small>
+              </div>
+            </div>
+          </form>
+
+          <div id="formMessage" class="mt-3" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function () {
+      const $form = $("#signupForm");
+      const $submit = $("#submitBtn");
+      const $pwd = $("#password");
+      const $confirm = $("#confirmPassword");
+      const $pwdBar = $("#pwdBar");
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function passwordScore(pwd) {
+        let score = 0;
+        if (pwd.length >= 8) score += 1;
+        if (/[A-Z]/.test(pwd)) score += 1;
+        if (/[0-9]/.test(pwd)) score += 1;
+        if (/[^A-Za-z0-9]/.test(pwd)) score += 1;
+        return score; // 0..4
+      }
+
+      function updatePwdStrength() {
+        const val = $pwd.val();
+        const s = passwordScore(val);
+        const perc = (s / 4) * 100;
+        $pwdBar.css("width", perc + "%");
+        $pwdBar.removeClass("strength-weak strength-medium strength-strong");
+        if (s <= 1) $pwdBar.addClass("strength-weak");
+        else if (s <= 3) $pwdBar.addClass("strength-medium");
+        else $pwdBar.addClass("strength-strong");
+      }
+
+      function checkFormValidity() {
+        let valid = true;
+        // Full name
+        if ($("#fullName").val().trim().length === 0) {
+          valid = false;
+          $("#fullName").addClass("is-invalid");
+        } else {
+          $("#fullName").removeClass("is-invalid");
+        }
+        // Username 
+        const username = $("#username").val().trim();
+        if (username.length < 3) {
+          valid = false;
+          $("#username").addClass("is-invalid");
+        } else {
+          $("#username").removeClass("is-invalid");
+        }
+        // Email
+        const email = $("#email").val().trim();
+        if (!validateEmail(email)) {
+          valid = false;
+          $("#email").addClass("is-invalid");
+        } else {
+          $("#email").removeClass("is-invalid");
+        }
+        // Password
+        const pwdVal = $pwd.val();
+        if (pwdVal.length < 8) {
+          valid = false;
+          $pwd.addClass("is-invalid");
+        } else {
+          $pwd.removeClass("is-invalid");
+        }
+        // Confirm match
+        if ($confirm.val() !== pwdVal || $confirm.val().length === 0) {
+          valid = false;
+          $confirm.addClass("is-invalid");
+        } else {
+          $confirm.removeClass("is-invalid");
+        }
+        // Terms
+        if (!$("#terms").is(":checked")) {
+          valid = false;
+          $("#terms").addClass("is-invalid");
+        } else {
+          $("#terms").removeClass("is-invalid");
+        }
+
+        $submit.prop("disabled", !valid);
+        return valid;
+      }
+
+      $form.on("input change", "input, textarea, select", function () {
+        updatePwdStrength();
+        checkFormValidity();
+      });
+
+      // Toggle password visibility
+      $("#togglePwd").on("click", function () {
+        const type = $pwd.attr("type") === "password" ? "text" : "password";
+        $pwd.attr("type", type);
+        $(this).text(type === "password" ? "Show" : "Hide");
+      });
+
+      $form.on("submit", function (e) {
+        e.preventDefault();
+        if (!checkFormValidity()) {
+          $("#formMessage").html(
+            '<div class="alert alert-danger">Please fix the highlighted fields.</div>'
+          );
+          return;
+        }
+
+        const data = {
+          fullName: $("#fullName").val().trim(),
+          username: $("#username").val().trim(),
+          email: $("#email").val().trim(),
+        };
+
+        $submit.prop("disabled", true).text("Creating...");
+        setTimeout(function () {
+          $submit.prop("disabled", false).text("Sign up");
+          $form[0].reset();
+          updatePwdStrength();
+          $submit.prop("disabled", true);
+          $("#formMessage").html(
+            '<div class="alert alert-success">Account created successfully! A verification email has been sent to <strong>' +
+            data.email +
+            "</strong>.</div>"
+          );
+          $("#formMessage").focus();
+        }, 800);
+      });
+
+      $form.on("keydown", "input", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (checkFormValidity()) $form.trigger("submit");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
